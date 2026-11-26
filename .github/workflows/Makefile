@@ -1,0 +1,10 @@
+TARGET = WCR2018
+OBJS = src/main.o
+
+CFLAGS = -O2 -G0 -Wall
+EXTRA_TARGETS = EBOOT.PBP
+PSP_EBOOT_TITLE = WORLD CUP RUSSIA 2018
+
+BUILD_PRX = 1
+
+include $(PSPSDK)/lib/build.mak
