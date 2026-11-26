@@ -1,0 +1,31 @@
+name: Build PSP homebrew
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build with PSPDEV
+        run: |
+          docker run --rm \
+            -v "${GITHUB_WORKSPACE}:/src" \
+            -w /src \
+            pspdev/pspdev:latest \
+            bash -lc "make clean && make"
+
+      - name: Upload EBOOT.PBP
+        uses: actions/upload-artifact@v4
+        with:
+          name: WORLD-CUP-RUSSIA-2018-PSP
+          path: EBOOT.PBP
+          if-no-files-found: error
